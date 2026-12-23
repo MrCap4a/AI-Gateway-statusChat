@@ -98,3 +98,17 @@ async function startScenario(){
 }
 restart.addEventListener('click',startScenario);
 startScenario();
+
+// Keep the on-demand deployment awake only while this tab is visible.
+(() => {
+  const base = '/AIGateway-StatusBot/';
+  if (!location.pathname.startsWith(base)) return;
+  const heartbeat = () => {
+    if (!document.hidden) {
+      fetch(base + '_keepalive', { cache: 'no-store' }).catch(() => {});
+    }
+  };
+  document.addEventListener('visibilitychange', heartbeat);
+  setInterval(heartbeat, 30_000);
+  heartbeat();
+})();
