@@ -1,0 +1,17 @@
+llm:
+  active-provider: ${LLM_PROVIDER:internal}
+  timeout: ${LLM_TIMEOUT:2s}
+  retries: ${LLM_RETRIES:1}
+  open-ai-key: ${OPENAI_API_KEY:}
+  open-ai-model: ${OPENAI_MODEL:gpt-4o-mini}
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-numbers-for-enums: true
+server:
+  address: 127.0.0.1
+openrouter:
+  api-key: ${OPENROUTER_API_KEY:}
+gigachat:
+  authorization-key: ${GIGACHAT_AUTHORIZATION_KEY:}
